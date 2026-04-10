@@ -520,6 +520,7 @@ class LogOpsPanelSettingTab extends PluginSettingTab {
   display(): void {
     const { containerEl } = this;
     containerEl.empty();
+    containerEl.addClass('logops-panel-settings');
 
     containerEl.createEl('h2', { text: 'LogOps Panel Settings' });
     containerEl.createEl('p', {

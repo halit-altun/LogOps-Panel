@@ -15,11 +15,20 @@
   --z-color-text: #f2f2f2;
   --z-radius-sm: 4px;
   --z-radius-md: 8px;
+  --z-radius-lg: 12px;
   --z-shadow-elevated: 0 8px 24px rgba(0, 0, 0, 0.4);
   --z-shadow-soft: 0 4px 12px rgba(0, 0, 0, 0.3);
   --z-surface: #2a2a2a;
   --z-surface-alt: #1b1b1b;
   --z-border-color: rgba(167, 169, 172, 0.3);
+  /* Obsidian tema değişkenleriyle köprü — açık/koyu uyumu, marka kırmızısı aynı */
+  --logops-modal-bg: var(--modal-background, var(--background-primary, var(--z-color-black)));
+  --logops-elevated: var(--background-secondary, var(--z-surface-alt));
+  --logops-surface: var(--background-primary, var(--z-surface));
+  --logops-text: var(--text-normal, var(--z-color-text));
+  --logops-muted: var(--text-muted, var(--z-color-steel));
+  --logops-border: var(--background-modifier-border, var(--z-border-color));
+  --logops-accent-soft: color-mix(in srgb, var(--z-color-accent) 18%, transparent);
 }
 
 /* ==================== Toast Notifications ==================== */
@@ -40,17 +49,17 @@
   align-items: center;
   gap: 12px;
   padding: 12px 16px;
-  background-color: var(--z-color-charcoal);
-  border: 1px solid rgba(167, 169, 172, 0.25);
+  background-color: var(--logops-elevated);
+  border: 1px solid var(--logops-border);
   border-radius: var(--z-radius-md);
-  box-shadow: var(--z-shadow-soft);
+  box-shadow: var(--z-shadow-soft), 0 0 0 1px color-mix(in srgb, var(--logops-text) 6%, transparent);
   font-family: var(--font-interface);
   font-size: 14px;
   min-width: 300px;
   max-width: 450px;
   opacity: 0;
   transform: translateX(100%);
-  transition: all 150ms ease;
+  transition: opacity 180ms ease, transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
   pointer-events: all;
 }
 
@@ -71,7 +80,7 @@
 
 .logops-panel-toast-message {
   flex: 1;
-  color: var(--z-color-text);
+  color: var(--logops-text);
 }
 
 .logops-panel-toast-action {
@@ -128,17 +137,35 @@
 .logops-panel-record-modal {
   padding: 24px;
   min-width: 400px;
-  background-color: var(--z-color-black);
-  color: var(--z-color-text);
-  border-radius: var(--z-radius-md);
-  border: 1px solid rgba(167, 169, 172, 0.15);
+  background-color: var(--logops-modal-bg);
+  color: var(--logops-text);
+  border-radius: var(--z-radius-lg);
+  border: 1px solid var(--logops-border);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--logops-text) 6%, transparent);
+}
+
+/* İç modal / işlem ekranı (sürükle-bırak ses vb.) */
+.logops-panel-modal {
+  padding: 24px;
+  min-width: 360px;
+  background-color: var(--logops-modal-bg);
+  color: var(--logops-text);
+  border-radius: var(--z-radius-lg);
+  border: 1px solid var(--logops-border);
+}
+
+.logops-panel-modal .logops-panel-modal-title,
+.logops-panel-modal h2 {
+  margin-top: 0;
 }
 
 .logops-panel-modal-title {
   margin: 0 0 20px 0;
-  color: var(--z-color-text);
-  font-size: 24px;
+  color: var(--logops-text);
+  font-size: 22px;
   font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
 }
 
 .logops-panel-status {
@@ -147,10 +174,11 @@
   gap: 8px;
   margin-bottom: 16px;
   padding: 12px 16px;
-  background-color: var(--z-color-charcoal);
+  background-color: var(--logops-elevated);
   border-radius: var(--z-radius-md);
+  border: 1px solid var(--logops-border);
   font-size: 14px;
-  color: var(--z-color-text);
+  color: var(--logops-text);
 }
 
 .logops-panel-recording-pulse {
@@ -175,8 +203,8 @@
 .logops-panel-progress-container {
   width: 100%;
   height: 8px;
-  background-color: rgba(167, 169, 172, 0.2);
-  border-radius: var(--z-radius-sm);
+  background-color: color-mix(in srgb, var(--logops-muted) 22%, transparent);
+  border-radius: 999px;
   overflow: hidden;
   margin-bottom: 20px;
 }
@@ -201,22 +229,31 @@
   flex-direction: column;
   gap: 4px;
   padding: 12px 16px;
-  background-color: var(--z-color-charcoal);
+  background-color: var(--logops-elevated);
   border-radius: var(--z-radius-md);
+  border: 1px solid var(--logops-border);
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.logops-panel-metric:hover {
+  border-color: color-mix(in srgb, var(--z-color-accent) 35%, var(--logops-border));
+  box-shadow: 0 0 0 1px var(--logops-accent-soft);
 }
 
 .logops-panel-metric label {
-  font-size: 12px;
-  color: var(--z-color-steel);
+  font-size: 11px;
+  color: var(--logops-muted);
   text-transform: uppercase;
-  letter-spacing: 0.5px;
+  letter-spacing: 0.06em;
+  font-weight: 600;
 }
 
 .logops-panel-metric-value {
   font-size: 24px;
   font-weight: 600;
-  color: var(--z-color-text);
+  color: var(--logops-text);
   font-family: var(--font-monospace);
+  font-variant-numeric: tabular-nums;
 }
 
 .logops-panel-confidence-status {
@@ -228,7 +265,7 @@
 
 .logops-panel-warning-list {
   margin: 12px 0 16px 18px;
-  color: var(--z-color-text);
+  color: var(--logops-text);
 }
 
 .logops-panel-warning-list li {
@@ -246,14 +283,18 @@
 .logops-panel-modal-actions button {
   padding: 8px 16px;
   border-radius: var(--z-radius-md);
-  border: 1px solid var(--z-border-color);
-  background-color: var(--z-surface);
-  color: var(--z-color-text);
+  border: 1px solid var(--logops-border);
+  background-color: var(--logops-elevated);
+  color: var(--logops-text);
   font-size: 14px;
   font-weight: 500;
   cursor: pointer;
-  transition: all 150ms ease;
+  transition: background-color 150ms ease, border-color 150ms ease, transform 150ms ease;
   font-family: var(--font-interface);
+}
+
+.logops-panel-modal-actions button:hover:not(:disabled) {
+  border-color: color-mix(in srgb, var(--z-color-accent) 35%, var(--logops-border));
 }
 
 .logops-panel-modal-actions .mod-warning {
@@ -307,8 +348,9 @@
   gap: 4px;
   padding: 10px 14px;
   border-radius: 999px;
-  background: rgba(14, 14, 14, 0.92);
-  color: var(--z-color-text);
+  background: color-mix(in srgb, var(--background-primary, #0e0e0e) 92%, transparent);
+  color: var(--logops-text);
+  border: 1px solid var(--logops-border);
   font-size: 13px;
   box-shadow: var(--z-shadow-elevated);
   z-index: 9999;
@@ -317,7 +359,7 @@
   user-select: none;
   -webkit-user-select: none;
   touch-action: none;
-  transition: box-shadow 0.2s ease, transform 0.2s ease;
+  transition: box-shadow 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
 }
 
 .logops-panel-status-bar.is-dragging {
@@ -520,14 +562,18 @@
 .logops-panel-controls button {
   padding: 8px 16px;
   border-radius: var(--z-radius-md);
-  border: 1px solid var(--z-border-color);
-  background-color: var(--z-surface);
-  color: var(--z-color-text);
+  border: 1px solid var(--logops-border);
+  background-color: var(--logops-elevated);
+  color: var(--logops-text);
   font-size: 14px;
   font-weight: 500;
   cursor: pointer;
-  transition: all 150ms ease;
+  transition: background-color 150ms ease, border-color 150ms ease, transform 150ms ease;
   font-family: var(--font-interface);
+}
+
+.logops-panel-controls button:hover:not(:disabled) {
+  border-color: color-mix(in srgb, var(--z-color-accent) 30%, var(--logops-border));
 }
 
 .logops-panel-controls .mod-cta {
@@ -547,11 +593,430 @@
   cursor: not-allowed;
 }
 
+.logops-panel-controls button:focus-visible,
+.logops-panel-modal-actions button:focus-visible,
+.logops-panel-history-item-actions button:focus-visible,
+.logops-panel-history-actions button:focus-visible {
+  outline: 2px solid var(--z-color-accent);
+  outline-offset: 2px;
+}
+
 .logops-panel-link-summary {
   margin-top: 10px;
   font-size: 13px;
-  color: var(--z-color-steel);
+  color: var(--logops-muted);
   font-style: italic;
+}
+
+/* ==================== Sonuç & düzenleme (RecordModal) ==================== */
+
+.logops-panel-result,
+.logops-panel-refined-result {
+  margin-top: 8px;
+  padding: 16px;
+  background-color: var(--logops-elevated);
+  border: 1px solid var(--logops-border);
+  border-radius: var(--z-radius-md);
+}
+
+.logops-panel-result h3,
+.logops-panel-refined-result h3 {
+  margin: 0 0 12px 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--logops-text);
+  letter-spacing: -0.01em;
+}
+
+textarea.logops-panel-transcription-text {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 200px;
+  margin-top: 0;
+  padding: 12px 14px;
+  background-color: var(--logops-modal-bg);
+  border: 1px solid var(--logops-border);
+  border-radius: var(--z-radius-md);
+  color: var(--logops-text);
+  font-family: var(--font-monospace);
+  font-size: 14px;
+  line-height: 1.55;
+  resize: vertical;
+  white-space: pre-wrap;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+textarea.logops-panel-transcription-text:focus {
+  outline: none;
+  border-color: color-mix(in srgb, var(--z-color-accent) 55%, var(--logops-border));
+  box-shadow: 0 0 0 3px var(--logops-accent-soft);
+}
+
+p.logops-panel-transcription-text,
+pre.logops-panel-transcription-text {
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0 0 16px 0;
+  padding: 12px 14px;
+  background-color: var(--logops-modal-bg);
+  border: 1px solid var(--logops-border);
+  border-radius: var(--z-radius-md);
+  color: var(--logops-text);
+  font-family: var(--font-monospace);
+  font-size: 13px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  max-height: 300px;
+  overflow: auto;
+}
+
+.logops-panel-refined-result pre.logops-panel-transcription-text,
+.logops-panel-refined-result p.logops-panel-transcription-text {
+  max-height: 320px;
+}
+
+pre.logops-panel-transcription-text.logops-panel-link-inspector-preview {
+  max-height: 260px;
+}
+
+.logops-panel-refinement-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--logops-border);
+}
+
+.logops-panel-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--logops-border);
+}
+
+/* Kayıt sonrası kaydetme adımı */
+.logops-panel-save-modal {
+  padding: 24px;
+  min-width: 400px;
+  background-color: var(--logops-modal-bg);
+  color: var(--logops-text);
+  border-radius: var(--z-radius-lg);
+  border: 1px solid var(--logops-border);
+}
+
+.logops-panel-title-section {
+  margin-bottom: 20px;
+}
+
+.logops-panel-title-label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--logops-muted);
+}
+
+.logops-panel-title-input {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 10px 14px;
+  border: 1px solid var(--logops-border);
+  border-radius: var(--z-radius-md);
+  background-color: var(--logops-modal-bg);
+  color: var(--logops-text);
+  font-size: 14px;
+  font-family: var(--font-interface);
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.logops-panel-title-input:focus {
+  outline: none;
+  border-color: color-mix(in srgb, var(--z-color-accent) 50%, var(--logops-border));
+  box-shadow: 0 0 0 3px var(--logops-accent-soft);
+}
+
+.logops-panel-save-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.logops-panel-save-options button {
+  padding: 8px 16px;
+  border-radius: var(--z-radius-md);
+  border: 1px solid var(--logops-border);
+  background-color: var(--logops-elevated);
+  color: var(--logops-text);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease, transform 150ms ease;
+  font-family: var(--font-interface);
+}
+
+.logops-panel-save-options button:hover:not(:disabled) {
+  border-color: color-mix(in srgb, var(--z-color-accent) 40%, var(--logops-border));
+  background-color: color-mix(in srgb, var(--z-color-accent) 8%, var(--logops-elevated));
+}
+
+.logops-panel-save-options .mod-cta {
+  background-color: var(--z-color-accent);
+  border-color: var(--z-color-accent);
+  color: var(--z-color-text);
+}
+
+.logops-panel-save-options .mod-cta:hover:not(:disabled) {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+}
+
+/* Standard / Q&A mod seçici */
+.logops-panel-mode-toggle {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 16px;
+  justify-content: stretch;
+  padding: 4px;
+  background-color: var(--logops-elevated);
+  border-radius: var(--z-radius-md);
+  border: 1px solid var(--logops-border);
+}
+
+.logops-panel-mode-toggle button {
+  flex: 1;
+  padding: 10px 14px;
+  border-radius: var(--z-radius-sm);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--logops-muted);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: var(--font-interface);
+  transition: color 150ms ease, background-color 150ms ease, border-color 150ms ease;
+}
+
+.logops-panel-mode-toggle button.mod-cta {
+  background-color: var(--logops-modal-bg);
+  color: var(--logops-text);
+  border-color: var(--logops-border);
+  box-shadow: 0 1px 3px color-mix(in srgb, var(--logops-text) 12%, transparent);
+}
+
+.logops-panel-qa-indicator {
+  padding: 10px 14px;
+  margin-bottom: 12px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--logops-text);
+  background-color: var(--logops-elevated);
+  border: 1px solid var(--logops-border);
+  border-radius: var(--z-radius-md);
+  border-left: 3px solid var(--z-color-accent);
+}
+
+/* Q&A önizleme */
+.logops-panel-qa-preview {
+  padding: 24px;
+  min-width: 400px;
+  background-color: var(--logops-modal-bg);
+  color: var(--logops-text);
+  border-radius: var(--z-radius-lg);
+  border: 1px solid var(--logops-border);
+}
+
+.logops-panel-qa-preview > h2 {
+  margin-top: 0;
+  color: var(--text-accent, var(--z-color-accent));
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.logops-panel-qa-summary,
+.logops-panel-audio-info {
+  padding: 14px 16px;
+  margin-bottom: 16px;
+  background-color: var(--logops-elevated);
+  border: 1px solid var(--logops-border);
+  border-radius: var(--z-radius-md);
+}
+
+.logops-panel-qa-summary p,
+.logops-panel-audio-info p {
+  margin: 0.35em 0;
+  font-size: 14px;
+  color: var(--logops-text);
+}
+
+.logops-panel-qa-preview-content {
+  max-height: 300px;
+  overflow: auto;
+  padding: 14px 16px;
+  margin-bottom: 16px;
+  background-color: var(--logops-modal-bg);
+  border: 1px solid var(--logops-border);
+  border-radius: var(--z-radius-md);
+}
+
+.logops-panel-qa-preview-content h4 {
+  margin: 0 0 10px 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--logops-text);
+}
+
+.logops-panel-more-indicator {
+  margin-top: 12px;
+  font-size: 13px;
+  color: var(--logops-muted);
+  font-style: italic;
+}
+
+.logops-panel-qa-preview .mod-cta {
+  width: 100%;
+  margin-bottom: 8px;
+  padding: 10px 16px;
+  border-radius: var(--z-radius-md);
+}
+
+.logops-panel-qa-preview button:not(.mod-cta) {
+  width: 100%;
+  padding: 10px 16px;
+  border-radius: var(--z-radius-md);
+  border: 1px solid var(--logops-border);
+  background: var(--logops-elevated);
+  color: var(--logops-text);
+  cursor: pointer;
+  font-family: var(--font-interface);
+  transition: background-color 150ms ease;
+}
+
+.logops-panel-qa-preview button:not(.mod-cta):hover {
+  background-color: color-mix(in srgb, var(--logops-text) 6%, var(--logops-elevated));
+}
+
+/* Quick fix / AI alt modalları */
+.logops-panel-fix-summary {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--logops-text);
+  margin: 0 0 8px 0;
+}
+
+.logops-panel-diff-container {
+  max-height: 400px;
+  overflow: auto;
+  margin-top: 12px;
+  padding: 12px 14px;
+  background-color: var(--logops-elevated);
+  border: 1px solid var(--logops-border);
+  border-radius: var(--z-radius-md);
+  font-family: var(--font-monospace);
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.logops-panel-diff-container pre {
+  margin: 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+  color: var(--logops-text);
+}
+
+.logops-panel-modal-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.logops-panel-modal-buttons button {
+  padding: 8px 16px;
+  border-radius: var(--z-radius-md);
+  border: 1px solid var(--logops-border);
+  background-color: var(--logops-elevated);
+  color: var(--logops-text);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  font-family: var(--font-interface);
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+.logops-panel-modal-buttons .mod-cta {
+  background-color: var(--z-color-accent);
+  border-color: var(--z-color-accent);
+  color: var(--z-color-text);
+}
+
+.logops-panel-provider-info {
+  padding: 14px 16px;
+  margin-bottom: 16px;
+  background-color: var(--logops-elevated);
+  border: 1px solid var(--logops-border);
+  border-radius: var(--z-radius-md);
+}
+
+.logops-panel-provider-info p {
+  margin: 0.4em 0;
+  font-size: 14px;
+  color: var(--logops-text);
+}
+
+.logops-panel-provider-url {
+  font-family: var(--font-monospace);
+  font-size: 12px;
+  color: var(--logops-muted);
+  word-break: break-all;
+}
+
+.logops-panel-provider-note {
+  font-size: 13px;
+  color: var(--logops-muted);
+}
+
+.logops-panel-provider-warning {
+  font-size: 14px;
+  color: var(--text-error, #ff5f56);
+  font-weight: 500;
+}
+
+.logops-panel-instruction-textarea {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 88px;
+  margin-bottom: 16px;
+  padding: 10px 12px;
+  border: 1px solid var(--logops-border);
+  border-radius: var(--z-radius-md);
+  background-color: var(--logops-modal-bg);
+  color: var(--logops-text);
+  font-family: var(--font-text);
+  font-size: 14px;
+  line-height: 1.5;
+  resize: vertical;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.logops-panel-instruction-textarea:focus {
+  outline: none;
+  border-color: color-mix(in srgb, var(--z-color-accent) 50%, var(--logops-border));
+  box-shadow: 0 0 0 3px var(--logops-accent-soft);
+}
+
+.logops-panel-status-label {
+  color: var(--logops-muted);
+  font-size: 13px;
+}
+
+.logops-panel-onboarding-custom.is-hidden {
+  display: none;
 }
 
 /* ==================== Ribbon Icon ==================== */
@@ -572,33 +1037,86 @@
 
 /* Review Dashboard - Phase 2 */
 .logops-panel-review-dashboard {
-  padding: 20px;
+  padding: 24px;
+  min-width: 420px;
+  max-width: 640px;
+  background-color: var(--logops-modal-bg);
+  color: var(--logops-text);
+  border-radius: var(--z-radius-lg);
+}
+
+.logops-panel-review-dashboard h2 {
+  margin: 0 0 8px 0;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--logops-text);
+}
+
+.logops-panel-review-dashboard .logops-panel-review-lead {
+  margin: 0 0 20px 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--logops-muted);
+}
+
+.logops-panel-review-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 32px 24px;
+  text-align: center;
+  background-color: var(--logops-elevated);
+  border: 1px dashed var(--logops-border);
+  border-radius: var(--z-radius-md);
+  color: var(--logops-muted);
+  font-size: 14px;
+}
+
+.logops-panel-review-placeholder-icon {
+  font-size: 32px;
+  line-height: 1;
+  opacity: 0.85;
 }
 
 .logops-panel-tab-container {
   display: flex;
-  gap: 8px;
+  gap: 4px;
   margin-bottom: 16px;
-  border-bottom: 1px solid var(--z-border-color);
+  padding: 4px;
+  border-bottom: none;
+  background-color: var(--logops-elevated);
+  border-radius: var(--z-radius-md);
+  border: 1px solid var(--logops-border);
 }
 
 .logops-panel-tab {
-  padding: 8px 16px;
+  flex: 1;
+  padding: 10px 14px;
   background: transparent;
   border: none;
-  border-bottom: 2px solid transparent;
+  border-radius: var(--z-radius-sm);
   cursor: pointer;
-  color: var(--z-color-steel);
-  transition: all 150ms ease;
+  color: var(--logops-muted);
+  font-size: 13px;
+  font-weight: 600;
+  font-family: var(--font-interface);
+  transition: color 150ms ease, background-color 150ms ease;
 }
 
 .logops-panel-tab:hover {
-  color: var(--z-color-text);
+  color: var(--logops-text);
+  background-color: color-mix(in srgb, var(--logops-text) 5%, transparent);
 }
 
 .logops-panel-tab-active {
   color: var(--z-color-accent);
-  border-bottom-color: var(--z-color-accent);
+  background-color: var(--logops-modal-bg);
+  box-shadow:
+    inset 0 0 0 1px var(--logops-border),
+    0 1px 3px color-mix(in srgb, var(--logops-text) 8%, transparent);
 }
 
 /* Diff Pane - Phase 2 */
@@ -632,7 +1150,7 @@
 }
 
 .logops-panel-text-muted {
-  color: var(--z-color-steel);
+  color: var(--logops-muted);
 }
 
 .logops-panel-text-accent {
@@ -645,10 +1163,11 @@
   padding: 24px;
   min-width: 600px;
   max-width: 800px;
-  background-color: var(--z-color-black);
-  color: var(--z-color-text);
-  border-radius: var(--z-radius-md);
-  border: 1px solid var(--z-border-color);
+  background-color: var(--logops-modal-bg);
+  color: var(--logops-text);
+  border-radius: var(--z-radius-lg);
+  border: 1px solid var(--logops-border);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--logops-text) 5%, transparent);
 }
 
 .logops-panel-history-header {
@@ -657,9 +1176,10 @@
 
 .logops-panel-history-header h2 {
   margin: 0;
-  color: var(--z-color-text);
-  font-size: 24px;
+  color: var(--logops-text);
+  font-size: 22px;
   font-weight: 600;
+  letter-spacing: -0.02em;
 }
 
 .logops-panel-history-search {
@@ -668,25 +1188,32 @@
 
 .logops-panel-history-search-input {
   width: 100%;
+  box-sizing: border-box;
   padding: 12px 16px;
-  background-color: var(--z-surface-alt);
-  border: 1px solid var(--z-border-color);
+  background-color: var(--logops-modal-bg);
+  border: 1px solid var(--logops-border);
   border-radius: var(--z-radius-md);
-  color: var(--z-color-text);
+  color: var(--logops-text);
   font-size: 14px;
   font-family: var(--font-interface);
-  transition: border-color 150ms ease;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.logops-panel-history-search-input::placeholder {
+  color: var(--logops-muted);
+  opacity: 0.85;
 }
 
 .logops-panel-history-search-input:focus {
   outline: none;
-  border-color: var(--z-color-accent);
+  border-color: color-mix(in srgb, var(--z-color-accent) 55%, var(--logops-border));
+  box-shadow: 0 0 0 3px var(--logops-accent-soft);
 }
 
 .logops-panel-history-loading {
   text-align: center;
   padding: 40px 20px;
-  color: var(--z-color-steel);
+  color: var(--logops-muted);
   font-size: 14px;
 }
 
@@ -694,12 +1221,32 @@
   max-height: 500px;
   overflow-y: auto;
   margin-bottom: 20px;
+  padding-right: 4px;
+  scrollbar-gutter: stable;
+}
+
+.logops-panel-history-list::-webkit-scrollbar {
+  width: 8px;
+}
+
+.logops-panel-history-list::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--logops-muted) 45%, transparent);
+  border-radius: 999px;
+}
+
+.logops-panel-history-list::-webkit-scrollbar-track {
+  background: transparent;
 }
 
 .logops-panel-history-empty {
   text-align: center;
-  padding: 60px 20px;
-  color: var(--z-color-steel);
+  padding: 48px 24px;
+  color: var(--logops-muted);
+  font-size: 14px;
+  line-height: 1.55;
+  background-color: var(--logops-elevated);
+  border: 1px dashed var(--logops-border);
+  border-radius: var(--z-radius-md);
 }
 
 .logops-panel-history-date-header {
@@ -714,11 +1261,11 @@
 
 .logops-panel-history-date-header h3 {
   margin: 0;
-  font-size: 14px;
+  font-size: 12px;
   font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.5px;
-  color: var(--z-color-steel);
+  letter-spacing: 0.08em;
+  color: var(--logops-muted);
 }
 
 .logops-panel-history-item {
@@ -728,15 +1275,16 @@
   gap: 16px;
   padding: 12px 16px;
   margin-bottom: 8px;
-  background-color: var(--z-surface);
-  border: 1px solid var(--z-border-color);
+  background-color: var(--logops-elevated);
+  border: 1px solid var(--logops-border);
   border-radius: var(--z-radius-md);
-  transition: all 150ms ease;
+  transition: border-color 150ms ease, box-shadow 150ms ease, transform 150ms ease;
 }
 
 .logops-panel-history-item:hover {
-  background-color: var(--z-surface-alt);
-  border-color: rgba(193, 0, 22, 0.35);
+  border-color: color-mix(in srgb, var(--z-color-accent) 45%, var(--logops-border));
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--logops-text) 6%, transparent);
+  transform: translateY(-1px);
 }
 
 .logops-panel-history-item-info {
@@ -760,7 +1308,7 @@
 .logops-panel-history-item-title {
   font-size: 14px;
   font-weight: 500;
-  color: var(--z-color-text);
+  color: var(--logops-text);
   margin-bottom: 4px;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -769,7 +1317,7 @@
 
 .logops-panel-history-item-metadata {
   font-size: 12px;
-  color: var(--z-color-steel);
+  color: var(--logops-muted);
 }
 
 .logops-panel-history-item-actions {
@@ -782,13 +1330,17 @@
   padding: 6px 12px;
   font-size: 12px;
   border-radius: var(--z-radius-sm);
-  border: 1px solid rgba(193, 0, 22, 0.25);
-  background-color: rgba(193, 0, 22, 0.08);
-  color: var(--z-color-text);
+  border: 1px solid color-mix(in srgb, var(--z-color-accent) 35%, var(--logops-border));
+  background-color: var(--logops-accent-soft);
+  color: var(--logops-text);
   cursor: pointer;
-  transition: all 150ms ease;
+  transition: background-color 150ms ease, border-color 150ms ease;
   white-space: nowrap;
   font-family: var(--font-interface);
+}
+
+.logops-panel-history-item-actions button:hover {
+  background-color: color-mix(in srgb, var(--z-color-accent) 14%, transparent);
 }
 
 .logops-panel-history-actions {
@@ -802,14 +1354,60 @@
 .logops-panel-history-actions button {
   padding: 8px 16px;
   border-radius: var(--z-radius-md);
-  border: 1px solid rgba(193, 0, 22, 0.25);
-  background-color: rgba(193, 0, 22, 0.12);
-  color: var(--z-color-text);
+  border: 1px solid color-mix(in srgb, var(--z-color-accent) 40%, var(--logops-border));
+  background-color: color-mix(in srgb, var(--z-color-accent) 12%, var(--logops-elevated));
+  color: var(--logops-text);
   font-size: 14px;
   font-weight: 500;
   cursor: pointer;
-  transition: all 150ms ease;
+  transition: background-color 150ms ease, border-color 150ms ease;
   font-family: var(--font-interface);
+}
+
+.logops-panel-history-actions button:hover {
+  background-color: color-mix(in srgb, var(--z-color-accent) 18%, var(--logops-elevated));
+}
+
+/* ==================== Ayarlar sekmesi (Obsidian) ==================== */
+
+.logops-panel-settings > h2 {
+  margin-top: 0;
+  margin-bottom: 0.35em;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--text-normal);
+}
+
+.logops-panel-settings > h3 {
+  margin-top: 1.65em;
+  margin-bottom: 0.5em;
+  padding-bottom: 0.35em;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--text-normal);
+  border-bottom: 1px solid var(--background-modifier-border);
+}
+
+.logops-panel-settings > h4 {
+  margin-top: 1.25em;
+  margin-bottom: 0.4em;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.logops-panel-settings > p.setting-item-description {
+  margin-top: -0.25em;
+  margin-bottom: 1em;
+  max-width: 52em;
+  line-height: 1.5;
+}
+
+.logops-panel-settings .setting-item {
+  border-top-color: color-mix(in srgb, var(--background-modifier-border) 85%, transparent);
 }
 
 /* ==================== Responsive ==================== */

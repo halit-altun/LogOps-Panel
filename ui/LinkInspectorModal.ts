@@ -50,12 +50,10 @@ export class LinkInspectorModal extends Modal {
       cls: 'setting-item-description',
     });
 
-    const previewBlock = preview.createEl('pre', {
+    preview.createEl('pre', {
       text: linked.text,
-      cls: 'logops-panel-transcription-text',
+      cls: 'logops-panel-transcription-text logops-panel-link-inspector-preview',
     });
-    previewBlock.style.maxHeight = '260px';
-    previewBlock.style.overflow = 'auto';
 
     new Setting(contentEl)
       .addButton((btn) =>

@@ -33,8 +33,16 @@ export class ReviewDashboard extends Modal {
     // TODO: Show confidence metrics
     // TODO: Allow manual edits before commit
 
-    contentEl.createEl('h2', { text: 'Review Dashboard (Phase 2)' });
-    contentEl.createEl('p', { text: 'Multi-tab diff viewer coming soon...' });
+    contentEl.createEl('h2', { text: 'Review Dashboard' });
+    contentEl.createEl('p', {
+      text: 'Multi-tab diff review and merge previews will land in a future phase. Recording and history remain your primary workflow for now.',
+      cls: 'logops-panel-review-lead',
+    });
+    const placeholder = contentEl.createDiv('logops-panel-review-placeholder');
+    placeholder.createSpan({ text: '📋', cls: 'logops-panel-review-placeholder-icon' });
+    placeholder.createSpan({
+      text: 'New note | Merge options | History tabs will appear here.',
+    });
   }
 
   onClose(): void {

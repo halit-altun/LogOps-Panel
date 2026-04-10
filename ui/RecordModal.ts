@@ -314,18 +314,6 @@ export class RecordModal extends Modal {
         text: this.currentTranscription || transcription.text || '(no speech detected)',
         cls: 'logops-panel-transcription-text'
       });
-      this.editableTranscript.style.width = '100%';
-      this.editableTranscript.style.minHeight = '200px';
-      this.editableTranscript.style.whiteSpace = 'pre-wrap';
-      this.editableTranscript.style.padding = '12px';
-      this.editableTranscript.style.backgroundColor = 'var(--background-secondary)';
-      this.editableTranscript.style.borderRadius = '6px';
-      this.editableTranscript.style.marginTop = '12px';
-      this.editableTranscript.style.border = '1px solid var(--background-modifier-border)';
-      this.editableTranscript.style.color = 'var(--text-normal)';
-      this.editableTranscript.style.fontFamily = 'var(--font-monospace)';
-      this.editableTranscript.style.fontSize = '14px';
-      this.editableTranscript.style.resize = 'vertical';
 
       // Update currentTranscription when user edits
       this.editableTranscript.addEventListener('input', () => {
@@ -339,10 +327,6 @@ export class RecordModal extends Modal {
       // Add refinement buttons (Tier 2 & 3)
       if (this.pluginSettings().enableQuickFixes || this.pluginSettings().enableLocalLLM) {
         const refinementContainer = resultContainer.createDiv('logops-panel-refinement-tools');
-        refinementContainer.style.marginTop = '12px';
-        refinementContainer.style.display = 'flex';
-        refinementContainer.style.gap = '8px';
-        refinementContainer.style.flexWrap = 'wrap';
 
         // Reformat button (re-run technical formatter)
         if (this.pluginSettings().formatTechnicalContent) {
@@ -382,9 +366,6 @@ export class RecordModal extends Modal {
       this.destroyEqualizer();
 
       const actionsContainer = this.contentEl.createDiv('logops-panel-actions');
-      actionsContainer.style.display = 'flex';
-      actionsContainer.style.gap = '8px';
-      actionsContainer.style.marginTop = '16px';
 
       // Play Recording button (if audio was saved)
       if (this.savedAudioFile) {
@@ -560,17 +541,10 @@ export class RecordModal extends Modal {
         // Show refined result
         const refinedContainer = this.contentEl.createDiv('logops-panel-refined-result');
         refinedContainer.createEl('h3', { text: 'Refined Note:' });
-        const refinedText = refinedContainer.createEl('p', {
+        refinedContainer.createEl('p', {
           text: noteToSave,
           cls: 'logops-panel-transcription-text'
         });
-        refinedText.style.whiteSpace = 'pre-wrap';
-        refinedText.style.padding = '12px';
-        refinedText.style.backgroundColor = 'var(--background-secondary)';
-        refinedText.style.borderRadius = '6px';
-        refinedText.style.marginBottom = '16px';
-        refinedText.style.maxHeight = '300px';
-        refinedText.style.overflow = 'auto';
         const refinedLinkCount = this.countLinks(noteToSave);
         this.renderLinkSummary(refinedContainer, refinedLinkCount, 'Links ready to save');
       } catch (error) {
@@ -584,29 +558,20 @@ export class RecordModal extends Modal {
 
     // Title input section
     const titleSection = this.contentEl.createDiv('logops-panel-title-section');
-    titleSection.style.marginBottom = '16px';
 
-    const titleLabel = titleSection.createEl('label', {
+    titleSection.createEl('label', {
       text: 'Note Title (for new notes):',
-      cls: 'logops-panel-title-label'
+      cls: 'logops-panel-title-label',
+      attr: { for: 'logops-panel-save-title-input' },
     });
-    titleLabel.style.display = 'block';
-    titleLabel.style.marginBottom = '8px';
-    titleLabel.style.fontWeight = '500';
 
     const titleInput = titleSection.createEl('input', {
       type: 'text',
       placeholder: 'Enter custom title or leave blank for auto-generated',
       value: noteTitle,
-      cls: 'logops-panel-title-input'
+      cls: 'logops-panel-title-input',
+      attr: { id: 'logops-panel-save-title-input' },
     });
-    titleInput.style.width = '100%';
-    titleInput.style.padding = '8px 12px';
-    titleInput.style.border = '1px solid var(--background-modifier-border)';
-    titleInput.style.borderRadius = '4px';
-    titleInput.style.backgroundColor = 'var(--background-primary)';
-    titleInput.style.color = 'var(--text-normal)';
-    titleInput.style.fontSize = '14px';
 
     // Allow Enter key to save as new note
     titleInput.addEventListener('keydown', (e) => {
@@ -934,16 +899,11 @@ export class RecordModal extends Modal {
     // Q&A Mode Toggle (if enabled in settings)
     if (this.plugin.settings.enableQAMode && this.qaSessionService) {
       const modeToggleContainer = contentEl.createDiv('logops-panel-mode-toggle');
-      modeToggleContainer.style.display = 'flex';
-      modeToggleContainer.style.gap = '8px';
-      modeToggleContainer.style.marginBottom = '16px';
-      modeToggleContainer.style.justifyContent = 'center';
 
       const standardBtn = modeToggleContainer.createEl('button', {
         text: 'Standard',
         cls: !this.isQAMode ? 'mod-cta' : '',
       });
-      standardBtn.style.flex = '1';
       standardBtn.onclick = () => {
         this.isQAMode = false;
         standardBtn.classList.add('mod-cta');
@@ -954,7 +914,6 @@ export class RecordModal extends Modal {
         text: 'Q&A Session',
         cls: this.isQAMode ? 'mod-cta' : '',
       });
-      qaBtn.style.flex = '1';
       qaBtn.onclick = () => {
         this.isQAMode = true;
         qaBtn.classList.add('mod-cta');
@@ -965,12 +924,6 @@ export class RecordModal extends Modal {
       if (this.isQAMode) {
         const indicator = contentEl.createDiv('logops-panel-qa-indicator');
         indicator.textContent = '👥 Q&A Mode: Multi-speaker detection enabled';
-        indicator.style.padding = '8px';
-        indicator.style.backgroundColor = 'var(--background-secondary)';
-        indicator.style.borderRadius = '4px';
-        indicator.style.marginBottom = '12px';
-        indicator.style.textAlign = 'center';
-        indicator.style.fontSize = '13px';
       }
     }
 
@@ -1026,7 +979,8 @@ export class RecordModal extends Modal {
     contentEl.empty();
     contentEl.addClass('logops-panel-modal');
 
-    contentEl.createEl('h2', { text: 'Process Audio Recording' });
+    const processTitle = contentEl.createEl('h2', { text: 'Process Audio Recording' });
+    processTitle.addClass('logops-panel-modal-title');
 
     this.statusEl = contentEl.createDiv('logops-panel-status');
     this.statusEl.textContent = 'Loading audio...';
@@ -1311,15 +1265,10 @@ export class RecordModal extends Modal {
     contentEl.empty();
     contentEl.addClass('logops-panel-qa-preview');
 
-    const title = contentEl.createEl('h2', { text: 'Q&A Session Processed' });
-    title.style.color = 'var(--text-accent)';
+    contentEl.createEl('h2', { text: 'Q&A Session Processed' });
 
     // Session summary
     const summary = contentEl.createDiv('logops-panel-qa-summary');
-    summary.style.padding = '12px';
-    summary.style.backgroundColor = 'var(--background-secondary)';
-    summary.style.borderRadius = '6px';
-    summary.style.marginBottom = '16px';
 
     summary.createEl('p', {
       text: `📊 ${session.pairs.length} questions answered`
@@ -1337,10 +1286,6 @@ export class RecordModal extends Modal {
     // Audio file information (if saved)
     if (this.qaAudioFile) {
       const audioInfo = contentEl.createDiv('logops-panel-audio-info');
-      audioInfo.style.padding = '12px';
-      audioInfo.style.backgroundColor = 'var(--background-secondary)';
-      audioInfo.style.borderRadius = '6px';
-      audioInfo.style.marginBottom = '16px';
 
       const sizeInMB = (this.qaAudioFile.size / (1024 * 1024)).toFixed(2);
       const durationMin = Math.floor(this.qaAudioFile.duration / 60000);
@@ -1367,12 +1312,6 @@ export class RecordModal extends Modal {
     // Preview first Q&A pair
     if (session.pairs.length > 0) {
       const preview = contentEl.createDiv('logops-panel-qa-preview-content');
-      preview.style.maxHeight = '300px';
-      preview.style.overflow = 'auto';
-      preview.style.padding = '12px';
-      preview.style.backgroundColor = 'var(--background-primary)';
-      preview.style.borderRadius = '6px';
-      preview.style.marginBottom = '16px';
 
       const firstPair = session.pairs[0];
       preview.createEl('h4', { text: `Query 1: ${firstPair.summary.substring(0, 50)}...` });
@@ -1396,8 +1335,6 @@ export class RecordModal extends Modal {
       text: 'Save Q&A Session',
       cls: 'mod-cta'
     });
-    saveBtn.style.width = '100%';
-    saveBtn.style.marginBottom = '8px';
     saveBtn.onclick = async () => {
       // Check if user wants to keep audio
       const keepAudio = this.qaAudioFile
@@ -1410,7 +1347,6 @@ export class RecordModal extends Modal {
     const cancelBtn = contentEl.createEl('button', {
       text: 'Cancel'
     });
-    cancelBtn.style.width = '100%';
     cancelBtn.onclick = () => this.close();
   }
 
@@ -1563,6 +1499,7 @@ export class RecordModal extends Modal {
       modal.titleEl.setText('Quick Fix Preview');
 
       const { contentEl } = modal;
+      contentEl.addClass('logops-panel-record-modal');
       contentEl.createEl('p', {
         text: this.quickFixService.generateSummary(result),
         cls: 'logops-panel-fix-summary'
@@ -1570,14 +1507,6 @@ export class RecordModal extends Modal {
 
       // Show diff
       const diffContainer = contentEl.createDiv('logops-panel-diff-container');
-      diffContainer.style.maxHeight = '400px';
-      diffContainer.style.overflow = 'auto';
-      diffContainer.style.padding = '12px';
-      diffContainer.style.backgroundColor = 'var(--background-secondary)';
-      diffContainer.style.borderRadius = '6px';
-      diffContainer.style.marginTop = '12px';
-      diffContainer.style.fontFamily = 'var(--font-monospace)';
-      diffContainer.style.fontSize = '13px';
 
       const diffText = diffContainer.createEl('pre', {
         text: this.quickFixService.generateDiff(result)
@@ -1587,9 +1516,6 @@ export class RecordModal extends Modal {
 
       // Buttons
       const buttonContainer = contentEl.createDiv('logops-panel-modal-buttons');
-      buttonContainer.style.display = 'flex';
-      buttonContainer.style.gap = '8px';
-      buttonContainer.style.marginTop = '16px';
 
       const applyBtn = buttonContainer.createEl('button', {
         text: 'Apply Fixes',
@@ -1626,13 +1552,10 @@ export class RecordModal extends Modal {
     modal.titleEl.setText('AI Refinement');
 
     const { contentEl } = modal;
+    contentEl.addClass('logops-panel-record-modal');
 
     // Provider selection
     const providerInfo = contentEl.createDiv('logops-panel-provider-info');
-    providerInfo.style.padding = '12px';
-    providerInfo.style.backgroundColor = 'var(--background-secondary)';
-    providerInfo.style.borderRadius = '6px';
-    providerInfo.style.marginBottom = '16px';
 
     if (this.localLLMService && this.pluginSettings().enableLocalLLM) {
       const provider = this.localLLMService.getProvider();
@@ -1668,24 +1591,13 @@ export class RecordModal extends Modal {
     // Instruction input
     contentEl.createEl('h4', { text: 'Refinement Instructions:' });
 
-    const instructionInput = contentEl.createEl('textarea');
+    const instructionInput = contentEl.createEl('textarea', {
+      cls: 'logops-panel-instruction-textarea',
+    });
     instructionInput.placeholder = 'E.g., "Fix capitalization in file paths", "Add proper punctuation", "Correct command flags"';
-    instructionInput.style.width = '100%';
-    instructionInput.style.minHeight = '80px';
-    instructionInput.style.padding = '8px';
-    instructionInput.style.border = '1px solid var(--background-modifier-border)';
-    instructionInput.style.borderRadius = '4px';
-    instructionInput.style.backgroundColor = 'var(--background-primary)';
-    instructionInput.style.color = 'var(--text-normal)';
-    instructionInput.style.fontFamily = 'var(--font-text)';
-    instructionInput.style.fontSize = '14px';
-    instructionInput.style.marginBottom = '16px';
-    instructionInput.style.resize = 'vertical';
 
     // Buttons
     const buttonContainer = contentEl.createDiv('logops-panel-modal-buttons');
-    buttonContainer.style.display = 'flex';
-    buttonContainer.style.gap = '8px';
 
     // Voice instruction button
     const voiceBtn = buttonContainer.createEl('button', {
